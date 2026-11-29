@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>「雪、無音、窓辺にて。」で喋ろう</title>
+<script>
+    var word = ['そう', 'じゃなくて', 'ナイス', 'もっと', 'どこ', 'へと', '逃げる', '許して', 'それだけ', '私', '私の', 'あなた', '繰り返し', '無い', '無駄', '眺める', '眺める私も<br>含まれた', 'ほどけない', '問題など', 'ありはしないと', '記憶の中', '最初', 'から', '本', 'にして', '最後', '待って', 'いる', 'どうか', 'してる', 'けれど', '禁じられた', '禁じられた<br>ワード', '流れ出す', '力', '強い力', '聞く', 'まで', 'いつ', '飲む', '持ってる', '舞い降りた', 'I was snow', 'You are star', '動かされた', '幸せ', '呼ぶ', '未来', '情報', '情報の伝達に<br>齟齬が発生', 'するかも<br>しれない', '聞いて', 'それが', '私がここに<br>いる理由', 'あなたがここに<br>いる理由', '信じて', '赤い', '印', '現れて', '踊りだす', 'やめない', '不思議な', 'めげない', '優しい', '人たち', '窓辺で', '読む', 'そのままで', 'また', '見つけたの', '水', 'ただ一つの', '願望', '音', '色', '世界', '必要', '感情', '共感', '何', '何か', '壊れて', '生まれる', '繋がれば', '価値', 'ある', '意識', 'つられそう', '静けさに<br>抱かれながら', '変わる', 'ほどの', '記された', 'どこかへ<br>逃げるの', 'どこにも<br>逃げない', '赤い汁現れて<br>流れ出す', 'ゆるやかに降る<br>水じゃなくて<br>もっと寂しい粒'];
+    var word_audio = ["yes", "no", "nice", "more", "where", "to", "escape_1", "forgive", "only", "me", "mine", "you", "repetition", "nothing", "wasteful", "gaze", "gazer_included", "can't_come_undone", "problem", "there's_no", "in_memory", "first", 'since', "book", "make", "last", "wait", "be_present", "please", "doing", "but", "forbidden", "forbidden_word", "flowing", "force", "strong_force", "listen_2", "until", "when", "drink", "have", "come_flying_down", "i_was_snow", "you_are_star", "moved", "happy", "call", "future", "information", "mismatch", "may_be", "listen_1", "that's", "reason_1", "reason_2", "trust", "red", "mark", "appear", "dance", "won't_stop", "wonderful", "don't_get_discouraged", "kind", "people", "by_the_window", "read", "as_it's", "onemore", "found", "water", "only_one", "wish", "sound", "color", "world", "need", "feelings", "empathy", "what", "something", "break", "birth", "connect", "value", "exist", "consciousness", "influenced", "in_silence", "change", "extent", "recorded", "escape_2", "don't_escape", "blood", "snow"];
+    window.onload = function() {
+        var table = document.getElementById("table");
+        for (var i = 0; i < Math.ceil(word.length / 3); i++) {
+            var newRow = table.insertRow();
+            var newCell_1 = newRow.insertCell();
+            newCell_1.innerHTML = word[i * 3];
+            newCell_1.setAttribute('id', i * 3);
+            newCell_1.onclick = function() {
+                new Audio(word_audio[this.id] + ".wav").play();
+            }
+            if (word.length - 1 >= i * 3 + 1) {
+                var newCell_2 = newRow.insertCell();
+                newCell_2.innerHTML = word[i * 3 + 1];
+                newCell_2.setAttribute('id', i * 3 + 1);
+                newCell_2.onclick = function() {
+                    new Audio(word_audio[this.id] + ".wav").play();
+                }
+            }
+            if (word.length - 1 >= i * 3 + 2) {
+                var newCell_3 = newRow.insertCell();
+                newCell_3.innerHTML = word[i * 3 + 2];
+                newCell_3.setAttribute('id', i * 3 + 2);
+                newCell_3.onclick = function() {
+                    new Audio(word_audio[this.id] + ".wav").play();
+                }
+            }
+        }
+    }
+</script>
+<style>
+body {
+    background-color: rgb(253, 253, 253);
+    margin: 0px;
+}
+h1 {
+    background-color: #2b59bd;
+    color: #ffffff;
+    margin: 0px;
+    margin-bottom: 5px;
+    padding: 8px;
+    padding-top: 14px;
+    font-size: 25px;
+}
+table {
+    text-align: center;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 10px auto;
+    width: 300px;
+}
+th {
+    text-align: center;
+    border:1px rgb(158, 158, 158) solid;
+    padding: 5px;
+}
+td {
+    text-align: center;
+    border:1px rgb(158, 158, 158) solid;
+    padding: 5px;
+    width: 100px;
+}
+</style>
+</head>
+<body style="text-align: center; font-family: sans-serif; font-size: 15px;">
+<h1>「雪、無音、窓辺にて。」で<br>喋ろう</h1>
+<p>言葉をタップ</p>
+<table id="table">
+    <tr>
+    </tr>
+</table>
+</body>
+</html>
