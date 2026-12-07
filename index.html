@@ -13,20 +13,31 @@
             sounds.push(new Audio(word_audio[i] + ".wav"));
         }
         var table = document.getElementById("table");
+        var now_word = 0;
         for (var i = 0; i < Math.ceil(word.length / 3); i++) {
             var newRow = table.insertRow();
             var newCell_1 = newRow.insertCell();
             newCell_1.innerHTML = word[i * 3];
             newCell_1.setAttribute('id', i * 3);
             newCell_1.onclick = function() {
+                if (! sounds[now_word].paused) {
+                    sounds[now_word].pause();
+                    sounds[now_word].currentTime = 0;
+                }
                 sounds[this.id].play();
+                now_word = this.id;
             }
             if (word.length - 1 >= i * 3 + 1) {
                 var newCell_2 = newRow.insertCell();
                 newCell_2.innerHTML = word[i * 3 + 1];
                 newCell_2.setAttribute('id', i * 3 + 1);
                 newCell_2.onclick = function() {
+                    if (! sounds[now_word].paused) {
+                        sounds[now_word].pause();
+                        sounds[now_word].currentTime = 0;
+                    }
                     sounds[this.id].play();
+                    now_word = this.id;
                 }
             }
             if (word.length - 1 >= i * 3 + 2) {
@@ -34,7 +45,12 @@
                 newCell_3.innerHTML = word[i * 3 + 2];
                 newCell_3.setAttribute('id', i * 3 + 2);
                 newCell_3.onclick = function() {
+                    if (! sounds[now_word].paused) {
+                        sounds[now_word].pause();
+                        sounds[now_word].currentTime = 0;
+                    }
                     sounds[this.id].play();
+                    now_word = this.id;
                 }
             }
         }
