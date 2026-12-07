@@ -9,6 +9,9 @@
     var word_audio = ["yes", "no", "nice", "more", "where", "to", "escape_1", "forgive", "only", "me", "mine", "you", "exist", "nothing", "wasteful", "gaze", "gazer_included", "can't_come_undone", "problem", "there's_no", "in_memory", "first", 'since', "last", "make", "wait", "be_present", "please", "doing", "but", "forbidden", "forbidden_word", "flowing", "force", "strong_force", "listen_2", "when", "until", "drink", "have", "repetition", "come_flying_down", "moved", "happy", "call", "mismatch", "may_be", "listen_1", "that's", "reason_1", "reason_2", "trust", "red", "mark", "appear", "dance", "won't_stop", "wonderful", "don't_get_discouraged", "kind", "people", "by_the_window", "read", "as_it's", "onemore", "found", "change", "extent", "recorded", "what", "something", "break", "water", "only_one", "wish", "book", "sound", "color", "world", "need", "feelings", "empathy", "future", "information", "birth", "connect", "value", "consciousness", "influenced", "in_silence", "i_was_snow", "you_are_star", "escape_2", "don't_escape", "blood", "snow"];
     var sounds = [];
     window.onload = function() {
+        for (var i = 0; i < word.length; i++) {
+            sounds.push(new Audio(word_audio[i] + ".wav"));
+        }
         var table = document.getElementById("table");
         var now_word = 0;
         for (var i = 0; i < Math.ceil(word.length / 3); i++) {
@@ -16,7 +19,6 @@
             var newCell_1 = newRow.insertCell();
             newCell_1.innerHTML = word[i * 3];
             newCell_1.setAttribute('id', i * 3);
-            sounds.push(new Audio(word_audio[i * 3] + ".wav"));
             newCell_1.onclick = function() {
                 if (! sounds[now_word].paused) {
                     sounds[now_word].pause();
@@ -29,7 +31,6 @@
                 var newCell_2 = newRow.insertCell();
                 newCell_2.innerHTML = word[i * 3 + 1];
                 newCell_2.setAttribute('id', i * 3 + 1);
-                sounds.push(new Audio(word_audio[i * 3 + 1] + ".wav"));
                 newCell_2.onclick = function() {
                     if (! sounds[now_word].paused) {
                         sounds[now_word].pause();
@@ -43,7 +44,6 @@
                 var newCell_3 = newRow.insertCell();
                 newCell_3.innerHTML = word[i * 3 + 2];
                 newCell_3.setAttribute('id', i * 3 + 2);
-                sounds.push(new Audio(word_audio[i * 3 + 2] + ".wav"));
                 newCell_3.onclick = function() {
                     if (! sounds[now_word].paused) {
                         sounds[now_word].pause();
